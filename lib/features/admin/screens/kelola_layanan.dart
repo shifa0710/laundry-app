@@ -42,7 +42,7 @@ class AdminServiceManagementScreen extends StatefulWidget {
 
   const AdminServiceManagementScreen({
     super.key,
-    this.selectedIndex = 3,
+    this.selectedIndex = 2,
     this.onSelectNav,
   });
 
@@ -528,7 +528,6 @@ class _AdminServiceManagementScreenState
     final items = const [
       {'icon': Icons.home_rounded, 'label': 'Beranda'},
       {'icon': Icons.receipt_long_outlined, 'label': 'Transaksi'},
-      {'icon': Icons.qr_code_scanner_rounded, 'label': 'Scan'},
       {'icon': Icons.inventory_2_outlined, 'label': 'Kelola'},
       {'icon': Icons.bar_chart_rounded, 'label': 'Laporan'},
     ];

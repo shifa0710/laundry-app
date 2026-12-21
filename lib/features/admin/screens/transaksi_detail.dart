@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'wa_log.dart';
 
 class AdminTransactionDetailData {
   final String code;
@@ -68,14 +67,10 @@ class AdminTransactionServiceItem {
 
 class AdminTransactionDetailScreen extends StatelessWidget {
   final AdminTransactionDetailData data;
-  final VoidCallback? onPrintReceipt;
-  final VoidCallback? onSendWa;
 
   const AdminTransactionDetailScreen({
     super.key,
     AdminTransactionDetailData? data,
-    this.onPrintReceipt,
-    this.onSendWa,
   }) : data = data ?? _defaultData;
 
   static const AdminTransactionDetailData _defaultData =
@@ -91,104 +86,6 @@ class AdminTransactionDetailScreen extends StatelessWidget {
       buffer.write(digits[i]);
     }
     return 'Rp ${buffer.toString()}';
-  }
-
-  void _handlePrint(BuildContext context) {
-    if (onPrintReceipt != null) {
-      onPrintReceipt!();
-      return;
-    }
-
-    showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Struk Rangkap Dua • ${data.code}',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF111827),
-                  ),
-                ),
-                const Icon(Icons.print_rounded, color: Color(0xFF1F2937)),
-              ],
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'Salinan 1: Lembar Pelanggan\nSalinan 2: Arsip Outlet / Label Cucian',
-              style: TextStyle(
-                fontSize: 14,
-                height: 1.5,
-                color: Color(0xFF4B5563),
-              ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Struk rangkap dua ${data.code} siap dicetak.',
-                      ),
-                    ),
-                  );
-                },
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFCDE2FF),
-                  foregroundColor: const Color(0xFF1F2937),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text(
-                  'Cetak Sekarang',
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _handleSendWa(BuildContext context) {
-    if (onSendWa != null) {
-      onSendWa!();
-      return;
-    }
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Notifikasi WA ${data.code} dikirim ke ${data.phone}.',
-        ),
-        action: SnackBarAction(
-          label: 'Lihat Log',
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const AdminWaLogScreen()),
-            );
-          },
-        ),
-      ),
-    );
   }
 
   @override
@@ -214,18 +111,6 @@ class AdminTransactionDetailScreen extends StatelessWidget {
                         _buildServiceDetailCard(),
                         const SizedBox(height: 14),
                         _buildNotesCard(),
-                        const SizedBox(height: 20),
-                        _buildPrimaryActionButton(
-                          icon: Icons.print_outlined,
-                          label: 'Cetak Struk Rangkap Dua',
-                          onTap: () => _handlePrint(context),
-                        ),
-                        const SizedBox(height: 10),
-                        _buildPrimaryActionButton(
-                          icon: Icons.chat_bubble_outline_rounded,
-                          label: 'Kirim Notifikasi WA',
-                          onTap: () => _handleSendWa(context),
-                        ),
                       ],
                     ),
                   ),
@@ -308,10 +193,7 @@ class AdminTransactionDetailScreen extends StatelessWidget {
           const Text(
             'Pindai barcode ini untuk memperbarui status cucian',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              color: Color(0xFF4B5563),
-            ),
+            style: TextStyle(fontSize: 13, color: Color(0xFF4B5563)),
           ),
           const SizedBox(height: 12),
           Container(
@@ -373,10 +255,7 @@ class AdminTransactionDetailScreen extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _InfoPair(
-                  label: 'No. WhatsApp',
-                  value: data.phone,
-                ),
+                child: _InfoPair(label: 'No. WhatsApp', value: data.phone),
               ),
             ],
           ),
@@ -384,10 +263,7 @@ class AdminTransactionDetailScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _InfoPair(
-                  label: 'Tanggal Masuk',
-                  value: data.dateIn,
-                ),
+                child: _InfoPair(label: 'Tanggal Masuk', value: data.dateIn),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -542,32 +418,6 @@ class AdminTransactionDetailScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildPrimaryActionButton({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
-    return SizedBox(
-      width: double.infinity,
-      child: FilledButton.icon(
-        onPressed: onTap,
-        icon: Icon(icon, size: 20),
-        label: Text(
-          label,
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-        ),
-        style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFFCDE2FF),
-          foregroundColor: const Color(0xFF1F2937),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _SectionCard extends StatelessWidget {
@@ -625,10 +475,7 @@ class _InfoPair extends StatelessWidget {
   final String label;
   final String value;
 
-  const _InfoPair({
-    required this.label,
-    required this.value,
-  });
+  const _InfoPair({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -637,10 +484,7 @@ class _InfoPair extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xFF6B7280),
-          ),
+          style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
         ),
         const SizedBox(height: 3),
         Text(
@@ -677,10 +521,7 @@ class _Code128LikePainter extends CustomPainter {
       final gapWidth = (((seed >> 3) % 2) + 1) * 2.0;
 
       if (i % 2 == 0) {
-        canvas.drawRect(
-          Rect.fromLTWH(x, 0, barWidth, size.height),
-          paint,
-        );
+        canvas.drawRect(Rect.fromLTWH(x, 0, barWidth, size.height), paint);
       }
       x += barWidth + gapWidth;
       i++;

@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AdminWaLogScreen extends StatefulWidget {
-  final VoidCallback? onResentAll;
-
-  const AdminWaLogScreen({
-    super.key,
-    this.onResentAll,
-  });
+  const AdminWaLogScreen({super.key});
 
   @override
   State<AdminWaLogScreen> createState() => _AdminWaLogScreenState();
@@ -53,7 +48,6 @@ class _AdminWaLogScreenState extends State<AdminWaLogScreen> {
   ];
 
   int _selectedFilter = 0; // 0: Semua, 1: Terkirim, 2: Gagal
-  final Set<String> _retryingCodes = {};
 
   int get _sentCount => _logs.where((item) => item.isSent).length;
   int get _failedCount => _logs.where((item) => !item.isSent).length;
@@ -66,26 +60,6 @@ class _AdminWaLogScreenState extends State<AdminWaLogScreen> {
       return _logs.where((item) => !item.isSent).toList();
     }
     return _logs;
-  }
-
-  Future<void> _resendLog(_WaNotificationLog item) async {
-    if (_retryingCodes.contains(item.code)) return;
-
-    setState(() => _retryingCodes.add(item.code));
-    await Future<void>.delayed(const Duration(milliseconds: 450));
-    if (!mounted) return;
-
-    setState(() {
-      item.isSent = true;
-      _retryingCodes.remove(item.code);
-    });
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Notifikasi WA ${item.code} berhasil dikirim ulang.'),
-      ),
-    );
-    widget.onResentAll?.call();
   }
 
   @override
@@ -125,7 +99,9 @@ class _AdminWaLogScreenState extends State<AdminWaLogScreen> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: const Color(0xFFE2E8F0)),
+                              border: Border.all(
+                                color: const Color(0xFFE2E8F0),
+                              ),
                             ),
                             child: const Text(
                               'Belum ada riwayat pesan untuk filter ini.',
@@ -194,10 +170,7 @@ class _AdminWaLogScreenState extends State<AdminWaLogScreen> {
                 SizedBox(height: 2),
                 Text(
                   'Riwayat pengiriman pesan otomatis',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Color(0xFF374151),
-                  ),
+                  style: TextStyle(fontSize: 13, color: Color(0xFF374151)),
                 ),
               ],
             ),
@@ -220,7 +193,9 @@ class _AdminWaLogScreenState extends State<AdminWaLogScreen> {
         children: List.generate(filters.length, (index) {
           final isSelected = _selectedFilter == index;
           return Padding(
-            padding: EdgeInsets.only(right: index == filters.length - 1 ? 0 : 10),
+            padding: EdgeInsets.only(
+              right: index == filters.length - 1 ? 0 : 10,
+            ),
             child: InkWell(
               onTap: () => setState(() => _selectedFilter = index),
               borderRadius: BorderRadius.circular(22),
@@ -254,8 +229,6 @@ class _AdminWaLogScreenState extends State<AdminWaLogScreen> {
   }
 
   Widget _buildLogCard(_WaNotificationLog item) {
-    final isRetrying = _retryingCodes.contains(item.code);
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -322,62 +295,9 @@ class _AdminWaLogScreenState extends State<AdminWaLogScreen> {
             ),
           ),
           const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${item.timestamp} • ${item.customerName}',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Color(0xFF4B5563),
-                  ),
-                ),
-              ),
-              if (!item.isSent)
-                InkWell(
-                  onTap: isRetrying ? null : () => _resendLog(item),
-                  borderRadius: BorderRadius.circular(18),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFCDE2FF),
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (isRetrying)
-                          const SizedBox(
-                            width: 14,
-                            height: 14,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Color(0xFF1F2937),
-                            ),
-                          )
-                        else
-                          const Icon(
-                            Icons.refresh_rounded,
-                            size: 16,
-                            color: Color(0xFF1F2937),
-                          ),
-                        const SizedBox(width: 6),
-                        Text(
-                          isRetrying ? 'Mengirim...' : 'Kirim Ulang',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF1F2937),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
+          Text(
+            '${item.timestamp} • ${item.customerName}',
+            style: const TextStyle(fontSize: 13, color: Color(0xFF4B5563)),
           ),
         ],
       ),
@@ -391,9 +311,9 @@ class _WaNotificationLog {
   final String customerName;
   final String timestamp;
   final String message;
-  bool isSent;
+  final bool isSent;
 
-  _WaNotificationLog({
+  const _WaNotificationLog({
     required this.code,
     required this.phone,
     required this.customerName,

@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'kelola_menu.dart';
 import 'laporan.dart';
-import 'pembayaran.dart';
-import 'scan.dart';
 import 'transaksi_detail.dart';
 import 'transaksi_form.dart';
-import 'transaksi_menu.dart';
 import 'wa_log.dart';
 
 class AdminHomeScreen extends StatefulWidget {
@@ -115,43 +112,22 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       return;
     }
     if (navIndex == 1) {
-      _openTransactionMenu(replaceCurrent: true);
+      _openInputTransaction(replaceCurrent: true);
       return;
     }
     if (navIndex == 2) {
-      _openScanScreen(replaceCurrent: true);
-      return;
-    }
-    if (navIndex == 3) {
       _openManageMenu(replaceCurrent: true);
       return;
     }
-    if (navIndex == 4) {
+    if (navIndex == 3) {
       _openReportScreen(replaceCurrent: true);
     }
   }
 
-  void _openTransactionMenu({bool replaceCurrent = false}) {
+  void _openInputTransaction({bool replaceCurrent = false}) {
     final route = MaterialPageRoute(
-      builder: (_) => AdminTransactionMenuScreen(
-        selectedIndex: 1,
-        onSelectNav: _handleNavFromChild,
-        onOpenInputTransaction: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => AdminInputTransactionScreen(
-                onSaved: () => Navigator.maybePop(context),
-              ),
-            ),
-          );
-        },
-        onOpenPayment: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const AdminPaymentScreen()),
-          );
-        },
+      builder: (_) => AdminInputTransactionScreen(
+        onSaved: () => Navigator.maybePop(context),
       ),
     );
 
@@ -164,21 +140,10 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
     }
   }
 
-  void _openScanScreen({bool replaceCurrent = false}) {
-    final route = MaterialPageRoute(builder: (_) => const AdminScanScreen());
-    if (replaceCurrent) {
-      Navigator.pushReplacement(context, route);
-    } else {
-      Navigator.push(context, route).then((_) {
-        if (mounted) setState(() => _selectedIndex = 0);
-      });
-    }
-  }
-
   void _openManageMenu({bool replaceCurrent = false}) {
     final route = MaterialPageRoute(
       builder: (_) => AdminManageMenuScreen(
-        selectedIndex: 3,
+        selectedIndex: 2,
         activeServicesCount: _activeServicesCount,
         registeredCustomersCount: _registeredCustomersCount,
         staffAccountsCount: _staffAccountsCount,
@@ -198,7 +163,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
   void _openReportScreen({bool replaceCurrent = false}) {
     final route = MaterialPageRoute(
       builder: (_) =>
-          AdminReportScreen(selectedIndex: 4, onSelectNav: _handleNavFromChild),
+          AdminReportScreen(selectedIndex: 3, onSelectNav: _handleNavFromChild),
     );
 
     if (replaceCurrent) {
@@ -216,18 +181,14 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       return;
     }
     if (index == 1) {
-      _openTransactionMenu();
+      _openInputTransaction();
       return;
     }
     if (index == 2) {
-      _openScanScreen();
-      return;
-    }
-    if (index == 3) {
       _openManageMenu();
       return;
     }
-    if (index == 4) {
+    if (index == 3) {
       _openReportScreen();
     }
   }
@@ -275,7 +236,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                           _buildSummaryGrid(),
                           const SizedBox(height: 22),
                           const Text(
-                            'Transaksi & Scan',
+                            'Transaksi',
                             style: TextStyle(
                               fontSize: 16.5,
                               fontWeight: FontWeight.w700,
@@ -297,7 +258,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                                 ),
                               ),
                               InkWell(
-                                onTap: () => _openTransactionMenu(),
+                                onTap: () => _openInputTransaction(),
                                 child: const Text(
                                   'Lihat Semua',
                                   style: TextStyle(
@@ -453,7 +414,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                 cardBg: const Color(0xFFCDE2FF),
                 value: '28',
                 label: 'Total Transaksi',
-                onTap: () => _openTransactionMenu(),
+                onTap: () => _openInputTransaction(),
               ),
             ),
             const SizedBox(width: 14),
@@ -479,7 +440,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                 cardBg: const Color(0xFFFFEBD6),
                 value: '12',
                 label: 'Cucian Diproses',
-                onTap: () => _openTransactionMenu(),
+                onTap: () => _openInputTransaction(),
               ),
             ),
             const SizedBox(width: 14),
@@ -490,7 +451,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                 cardBg: const Color(0xFFEDE9FE),
                 value: '7',
                 label: 'Siap Diambil',
-                onTap: () => _openScanScreen(),
+                onTap: () => _openInputTransaction(),
               ),
             ),
           ],
@@ -508,17 +469,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
             iconBg: const Color(0xFF9AC5FF).withValues(alpha: 0.55),
             cardBg: const Color(0xFFCDE2FF),
             label: 'Transaksi',
-            onTap: () => _openTransactionMenu(),
-          ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: _ActionTile(
-            icon: Icons.qr_code_scanner_rounded,
-            iconBg: const Color(0xFF6EE7B7).withValues(alpha: 0.45),
-            cardBg: const Color(0xFFCFFAF1),
-            label: 'Scan Barcode',
-            onTap: () => _openScanScreen(),
+            onTap: () => _openInputTransaction(),
           ),
         ),
       ],
@@ -529,7 +480,6 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
     const items = [
       {'icon': Icons.home_rounded, 'label': 'Beranda'},
       {'icon': Icons.receipt_long_outlined, 'label': 'Transaksi'},
-      {'icon': Icons.qr_code_scanner_rounded, 'label': 'Scan'},
       {'icon': Icons.inventory_2_outlined, 'label': 'Kelola'},
       {'icon': Icons.bar_chart_rounded, 'label': 'Laporan'},
     ];

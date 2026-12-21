@@ -54,7 +54,7 @@ class AdminReportScreen extends StatefulWidget {
 
   const AdminReportScreen({
     super.key,
-    this.selectedIndex = 4,
+    this.selectedIndex = 3,
     this.onSelectNav,
   });
 
@@ -77,11 +77,7 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
     'Selesai',
   ];
 
-  static const List<String> _paymentOptions = [
-    'Semua',
-    'Lunas',
-    'Belum Lunas',
-  ];
+  static const List<String> _paymentOptions = ['Semua', 'Lunas', 'Belum Lunas'];
 
   String _selectedPeriod = 'Hari Ini';
   String _selectedStatus = 'Semua Status';
@@ -235,8 +231,8 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
       final matchesStatus =
           _selectedStatus == 'Semua Status' || item.status == _selectedStatus;
 
-      final matchesPayment = _selectedPayment == 'Semua' ||
-          item.paymentStatus == _selectedPayment;
+      final matchesPayment =
+          _selectedPayment == 'Semua' || item.paymentStatus == _selectedPayment;
 
       return matchesPeriod && matchesStatus && matchesPayment;
     }).toList();
@@ -348,15 +344,20 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
               const SizedBox(height: 6),
               Text(
                 '$_periodSubtitle • ${_formatRupiah(_totalRevenue)}',
-                style: const TextStyle(fontSize: 13.5, color: Color(0xFF4B5563)),
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  color: Color(0xFF4B5563),
+                ),
               ),
               const SizedBox(height: 16),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const CircleAvatar(
                   backgroundColor: Color(0xFFCDE2FF),
-                  child: Icon(Icons.picture_as_pdf_outlined,
-                      color: Color(0xFF1E3A8A)),
+                  child: Icon(
+                    Icons.picture_as_pdf_outlined,
+                    color: Color(0xFF1E3A8A),
+                  ),
                 ),
                 title: const Text('Ekspor PDF'),
                 subtitle: const Text('Siap cetak ringkasan transaksi & kas'),
@@ -371,8 +372,10 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
                 contentPadding: EdgeInsets.zero,
                 leading: const CircleAvatar(
                   backgroundColor: Color(0xFFCFFAF1),
-                  child: Icon(Icons.table_chart_outlined,
-                      color: Color(0xFF065F46)),
+                  child: Icon(
+                    Icons.table_chart_outlined,
+                    color: Color(0xFF065F46),
+                  ),
                 ),
                 title: const Text('Ekspor CSV / Excel'),
                 subtitle: const Text('Unduh rincian baris transaksi'),
@@ -460,8 +463,9 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
                             decoration: BoxDecoration(
                               color: const Color(0xFFF8FAFC),
                               borderRadius: BorderRadius.circular(20),
-                              border:
-                                  Border.all(color: const Color(0xFFDDE3EC)),
+                              border: Border.all(
+                                color: const Color(0xFFDDE3EC),
+                              ),
                             ),
                             child: const Text(
                               'Tidak ada transaksi yang sesuai filter.',
@@ -480,9 +484,10 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (_) => AdminTransactionDetailScreen(
-                                        data: item.toDetailData(),
-                                      ),
+                                      builder: (_) =>
+                                          AdminTransactionDetailScreen(
+                                            data: item.toDetailData(),
+                                          ),
                                     ),
                                   );
                                 },
@@ -521,10 +526,7 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
           const SizedBox(height: 2),
           Text(
             _periodSubtitle,
-            style: const TextStyle(
-              fontSize: 13,
-              color: Color(0xFF374151),
-            ),
+            style: const TextStyle(fontSize: 13, color: Color(0xFF374151)),
           ),
         ],
       ),
@@ -543,8 +545,10 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
               onTap: () => _onPeriodTap(period),
               borderRadius: BorderRadius.circular(24),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? const Color(0xFFCDE2FF)
@@ -816,7 +820,6 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
     final items = const [
       {'icon': Icons.home_rounded, 'label': 'Beranda'},
       {'icon': Icons.receipt_long_outlined, 'label': 'Transaksi'},
-      {'icon': Icons.qr_code_scanner_rounded, 'label': 'Scan'},
       {'icon': Icons.inventory_2_outlined, 'label': 'Kelola'},
       {'icon': Icons.bar_chart_rounded, 'label': 'Laporan'},
     ];
@@ -865,8 +868,9 @@ class _AdminReportScreenState extends State<AdminReportScreen> {
                       items[index]['label'] as String,
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight:
-                            isSelected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                         color: isSelected
                             ? const Color(0xFF1F2937)
                             : const Color(0xFF4B5563),
@@ -1002,7 +1006,7 @@ class _ReportTransactionCard extends StatelessWidget {
                 Text(
                   formattedAmount,
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 15.5,
                     fontWeight: FontWeight.w700,
                     color: Color(0xFF111827),
                   ),
@@ -1010,8 +1014,8 @@ class _ReportTransactionCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 11,
-                    vertical: 4,
+                    horizontal: 10,
+                    vertical: 3,
                   ),
                   decoration: BoxDecoration(
                     color: isPaid
@@ -1022,7 +1026,7 @@ class _ReportTransactionCard extends StatelessWidget {
                   child: Text(
                     item.paymentStatus,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 11.5,
                       fontWeight: FontWeight.w700,
                       color: isPaid
                           ? const Color(0xFF065F46)

@@ -57,7 +57,7 @@ class AdminStaffManagementScreen extends StatefulWidget {
 
   const AdminStaffManagementScreen({
     super.key,
-    this.selectedIndex = 3,
+    this.selectedIndex = 2,
     this.onSelectNav,
   });
 
@@ -514,7 +514,6 @@ class _AdminStaffManagementScreenState
     final items = const [
       {'icon': Icons.home_rounded, 'label': 'Beranda'},
       {'icon': Icons.receipt_long_outlined, 'label': 'Transaksi'},
-      {'icon': Icons.qr_code_scanner_rounded, 'label': 'Scan'},
       {'icon': Icons.inventory_2_outlined, 'label': 'Kelola'},
       {'icon': Icons.bar_chart_rounded, 'label': 'Laporan'},
     ];

@@ -13,7 +13,7 @@ class AdminManageMenuScreen extends StatefulWidget {
 
   const AdminManageMenuScreen({
     super.key,
-    this.selectedIndex = 3,
+    this.selectedIndex = 2,
     this.onSelectNav,
     this.activeServicesCount = 5,
     this.registeredCustomersCount = 5,
@@ -50,7 +50,7 @@ class _AdminManageMenuScreenState extends State<AdminManageMenuScreen> {
       return;
     }
 
-    if (index == 4) {
+    if (index == 3) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const AdminReportScreen()),
@@ -215,7 +215,6 @@ class _AdminManageMenuScreenState extends State<AdminManageMenuScreen> {
     final items = const [
       {'icon': Icons.home_rounded, 'label': 'Beranda'},
       {'icon': Icons.receipt_long_outlined, 'label': 'Transaksi'},
-      {'icon': Icons.qr_code_scanner_rounded, 'label': 'Scan'},
       {'icon': Icons.inventory_2_outlined, 'label': 'Kelola'},
       {'icon': Icons.bar_chart_rounded, 'label': 'Laporan'},
     ];

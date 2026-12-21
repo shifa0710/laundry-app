@@ -1,22 +1,18 @@
 import 'package:flutter/material.dart';
 import 'kelola_menu.dart';
 import 'laporan.dart';
-import 'pembayaran.dart';
-import 'scan.dart';
 import 'transaksi_form.dart';
 
 class AdminTransactionMenuScreen extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int>? onSelectNav;
   final VoidCallback? onOpenInputTransaction;
-  final VoidCallback? onOpenPayment;
 
   const AdminTransactionMenuScreen({
     super.key,
     this.selectedIndex = 1,
     this.onSelectNav,
     this.onOpenInputTransaction,
-    this.onOpenPayment,
   });
 
   void _handleNavTap(BuildContext context, int index) {
@@ -34,22 +30,16 @@ class AdminTransactionMenuScreen extends StatelessWidget {
       case 2:
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => const AdminScanScreen()),
+          MaterialPageRoute(
+            builder: (_) => const AdminManageMenuScreen(selectedIndex: 2),
+          ),
         );
         break;
       case 3:
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (_) => const AdminManageMenuScreen(selectedIndex: 3),
-          ),
-        );
-        break;
-      case 4:
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (_) => const AdminReportScreen(selectedIndex: 4),
+            builder: (_) => const AdminReportScreen(selectedIndex: 3),
           ),
         );
         break;
@@ -69,18 +59,6 @@ class AdminTransactionMenuScreen extends StatelessWidget {
           onSaved: () => Navigator.maybePop(context),
         ),
       ),
-    );
-  }
-
-  void _openPayment(BuildContext context) {
-    if (onOpenPayment != null) {
-      onOpenPayment!();
-      return;
-    }
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const AdminPaymentScreen()),
     );
   }
 
@@ -116,7 +94,7 @@ class AdminTransactionMenuScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 2),
                         Text(
-                          'Transaksi & Pembayaran • Pilih menu kasir',
+                          'Transaksi • Pilih menu yang tersedia',
                           style: TextStyle(
                             fontSize: 13,
                             color: Color(0xFF374151),
@@ -138,14 +116,6 @@ class AdminTransactionMenuScreen extends StatelessWidget {
                                 'Catat pesanan cucian baru, pilih pelanggan, layanan, dan estimasi selesai.',
                             onTap: () => _openInputTransaction(context),
                           ),
-                          const SizedBox(height: 16),
-                          _TransactionMenuCard(
-                            icon: Icons.payments_outlined,
-                            iconBgColor: const Color(0xFFCFFAF1),
-                            title: 'Pembayaran',
-                            subtitle: 'Pelunasan pesanan yang belum lunas',
-                            onTap: () => _openPayment(context),
-                          ),
                         ],
                       ),
                     ),
@@ -164,7 +134,6 @@ class AdminTransactionMenuScreen extends StatelessWidget {
     const items = [
       {'icon': Icons.home_rounded, 'label': 'Beranda'},
       {'icon': Icons.receipt_long_outlined, 'label': 'Transaksi'},
-      {'icon': Icons.qr_code_scanner_rounded, 'label': 'Scan'},
       {'icon': Icons.inventory_2_outlined, 'label': 'Kelola'},
       {'icon': Icons.bar_chart_rounded, 'label': 'Laporan'},
     ];
