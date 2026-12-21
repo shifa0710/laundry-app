@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:laundry_app/features/admin/screens/kelola_menu.dart';
-import 'package:laundry_app/features/admin/screens/laporan.dart';
-import 'package:laundry_app/features/admin/screens/pembayaran.dart';
-import 'package:laundry_app/features/admin/screens/scan.dart';
-import 'package:laundry_app/features/admin/screens/transaksi_form.dart';
+import 'kelola_menu.dart';
+import 'laporan.dart';
+import 'pembayaran.dart';
+import 'scan.dart';
+import 'transaksi_form.dart';
 
 class AdminTransactionMenuScreen extends StatelessWidget {
   final int selectedIndex;

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:laundry_app/features/admin/screens/kelola_menu.dart';
-import 'package:laundry_app/features/admin/screens/laporan.dart';
-import 'package:laundry_app/features/admin/screens/pembayaran.dart';
-import 'package:laundry_app/features/admin/screens/scan.dart';
-import 'package:laundry_app/features/admin/screens/transaksi_detail.dart';
-import 'package:laundry_app/features/admin/screens/transaksi_form.dart';
-import 'package:laundry_app/features/admin/screens/transaksi_menu.dart';
-import 'package:laundry_app/features/admin/screens/wa_log.dart';
+import 'kelola_menu.dart';
+import 'laporan.dart';
+import 'pembayaran.dart';
+import 'scan.dart';
+import 'transaksi_detail.dart';
+import 'transaksi_form.dart';
+import 'transaksi_menu.dart';
+import 'wa_log.dart';
 
 class AdminHomeScreen extends StatefulWidget {
   const AdminHomeScreen({super.key});

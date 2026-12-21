@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:laundry_app/features/admin/screens/transaksi_detail.dart';
+import 'transaksi_detail.dart';
 
 class ReportTransactionItem {
   final String code;

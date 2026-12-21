@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:laundry_app/features/admin/screens/kelola_layanan.dart';
-import 'package:laundry_app/features/admin/screens/kelola_member.dart';
-import 'package:laundry_app/features/admin/screens/kelola_pegawai.dart';
-import 'package:laundry_app/features/admin/screens/laporan.dart';
+import 'kelola_layanan.dart';
+import 'kelola_member.dart';
+import 'kelola_pegawai.dart';
+import 'laporan.dart';
 
 class AdminManageMenuScreen extends StatefulWidget {
   final int selectedIndex;

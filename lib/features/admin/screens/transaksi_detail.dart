@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:laundry_app/features/admin/screens/wa_log.dart';
+import 'wa_log.dart';
 
 class AdminTransactionDetailData {
   final String code;
