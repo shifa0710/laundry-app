@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  PEGAWAI
+}
+
+enum StatusAkun {
+  AKTIF
+  NONAKTIF
+}
+
+enum SatuanLayanan {
+  KG
+  PCS
+}
+
+enum StatusLayanan {
+  TERSEDIA
+  NONAKTIF
+}
+
+enum MetodePembayaran {
+  TUNAI
+  QRIS
+  TRANSFER
+}
+
+enum StatusPembayaran {
+  LUNAS
+  BELUM_LUNAS
+}
+
+enum StatusCucian {
+  DITERIMA
+  DICUCI
+  DISETRIKA
+  SIAP_DIAMBIL
+  SELESAI
+}
+
+enum StatusNotifWa {
+  TERKIRIM
+  GAGAL
+}
+
+model User {
+  id        Int         @id @default(autoincrement())
+  nama      String
+  email     String      @unique
+  password  String
+  noWa      String?
+  role      Role        @default(PEGAWAI)
+  status    StatusAkun  @default(AKTIF)
+  createdAt DateTime    @default(now())
+  transaksi Transaksi[]
+}
+
+model Pelanggan {
+  id        Int         @id @default(autoincrement())
+  nama      String
+  noWa      String
+  email     String?
+  alamat    String?
+  createdAt DateTime    @default(now())
+  transaksi Transaksi[]
+}
+
+model Layanan {
+  id              Int               @id @default(autoincrement())
+  nama            String
+  satuan          SatuanLayanan
+  hargaSatuan     Int
+  estimasiHari    Int
+  status          StatusLayanan     @default(TERSEDIA)
+  detailTransaksi DetailTransaksi[]
+}
+
+model Transaksi {
+  id               Int               @id @default(autoincrement())
+  kodeNota         String            @unique
+  pelangganId      Int
+  kasirId          Int
+  tanggalMasuk     DateTime          @default(now())
+  estimasiSelesai  DateTime
+  catatan          String?
+  metodePembayaran MetodePembayaran
+  statusPembayaran StatusPembayaran  @default(BELUM_LUNAS)
+  statusCucian     StatusCucian      @default(DITERIMA)
+  totalHarga       Int
+  createdAt        DateTime          @default(now())
+
+  pelanggan        Pelanggan         @relation(fields: [pelangganId], references: [id])
+  kasir            User              @relation(fields: [kasirId], references: [id])
+  detailItems      DetailTransaksi[]
+  logNotifWa       LogNotifikasiWa[]
+}
+
+model DetailTransaksi {
+  id          Int       @id @default(autoincrement())
+  transaksiId Int
+  layananId   Int
+  jumlah      Float
+  hargaSatuan Int
+  subtotal    Int
+
+  transaksi   Transaksi @relation(fields: [transaksiId], references: [id], onDelete: Cascade)
+  layanan     Layanan   @relation(fields: [layananId], references: [id])
+}
+
+model LogNotifikasiWa {
+  id          Int           @id @default(autoincrement())
+  transaksiId Int
+  noWa        String
+  pesan       String
+  status      StatusNotifWa
+  dikirimPada DateTime      @default(now())
+
+  transaksi   Transaksi     @relation(fields: [transaksiId], references: [id], onDelete: Cascade)
+}
